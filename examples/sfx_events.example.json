@@ -1,0 +1,8 @@
+[
+  { "type": "pulse", "t": 0.90, "ping_hz": 1244.5, "amp": 0.24 },
+  { "type": "whoosh", "t": 2.10, "dur": 0.24, "amp": 0.22, "pan_dir": -1.0 },
+  { "type": "shimmer", "t": 4.20, "dur": 0.85, "amp": 0.18 },
+  { "type": "hit", "t": 4.25, "sub_hz": 58.0, "chime_hz": 1174.66, "amp": 0.28 },
+  { "type": "tick", "t": 6.40, "hz": 987.77, "amp": 0.20 },
+  { "type": "swell", "t": 7.80, "dur": 1.00, "amp": 0.21 }
+]

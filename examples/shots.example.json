@@ -1,0 +1,30 @@
+[
+  {
+    "id": "B1",
+    "engine": "flow_4s",
+    "tts": "早八通勤，咖啡半小时就凉了？",
+    "display": "早八通勤，咖啡半小时就凉了？",
+    "pad_after": 0.16
+  },
+  {
+    "id": "B2",
+    "engine": "hyperframes",
+    "tts": "选随行杯，别只看颜值。",
+    "display": "选随行杯，别只看颜值。",
+    "pad_after": 0.18
+  },
+  {
+    "id": "B3",
+    "engine": "flow_4s",
+    "tts": "三一六医用级内胆，六小时长效锁温。",
+    "display": "316内胆 · 6小时长效锁温",
+    "pad_after": 0.18
+  },
+  {
+    "id": "B4",
+    "engine": "hyperframes",
+    "tts": "一键单手开盖，轻盈装包不漏水。",
+    "display": "一键开盖 · 倒置不漏水",
+    "pad_after": 0.25
+  }
+]

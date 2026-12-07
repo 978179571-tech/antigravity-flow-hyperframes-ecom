@@ -1,0 +1,22 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Node & HyperFrames build artifacts
+node_modules/
+.hyperframes/
+
+# Local media outputs & temporary QA files
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+qa/
+flow_raw/
+.DS_Store
+Thumbs.db
+*.log
