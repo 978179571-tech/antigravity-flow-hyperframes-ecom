@@ -1,13 +1,13 @@
 {
   "name": "antigravity-flow-hyperframes-ecom",
   "displayName": "Flow + HyperFrames 电商短视频流水线",
-  "version": "2.1.0",
-  "description": "Universal 9:16 e-commerce short-video production pipeline powered by Google Flow (Nano Banana 2.1 + Omni 1.1 Flash) + HyperFrames + edge-tts + faster-whisper + JSON-driven audio mastering.",
+  "version": "2.2.0",
+  "description": "Universal 9:16 / 3:4 e-commerce short-video production pipeline powered by Google Flow (Nano Banana 2.1 Thinking High + Omni 1.2 Flash via Video -> Ingredients multi-reference) + HyperFrames + edge-tts + faster-whisper + JSON-driven audio mastering.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "用 antigravity-flow-hyperframes-ecom 给这个产品做一条 9:16 电商短视频，先按 Gate 0 流程和我深度对齐需求",
-    "基于我的产品素材目录重新规划一版高质感 9:16 短视频，确认首帧后再生成视频并交付 12 宫格终检图",
-    "打开现有 HyperFrames 工程局部精修字幕、排版或更换自定义 BGM，快照确认后重渲 1080x1920 成片"
+    "用 antigravity-flow-hyperframes-ecom 给这个产品做一条 9:16 电商短视频，先按节点 A 纯文本和我深度对齐需求并输出纯中文开拍总表",
+    "基于我的产品多角度原图制作一条 3:4 高定电商短视频，走节点 A→B→C→D 四节点把关并交付 12 宫格终检图",
+    "打开现有 HyperFrames 工程局部精修字幕、排版或更换自定义 BGM，快照确认后重渲成片"
   ],
   "author": {
     "name": "978179571-tech",

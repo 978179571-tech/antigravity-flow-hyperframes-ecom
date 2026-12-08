@@ -1,20 +1,19 @@
-# Antigravity Flow + HyperFrames 通用电商短视频流水线
+# Antigravity Flow + HyperFrames 通用电商短视频流水线（v2.2）
 
-一套**完全通用、不预设垂直品类**的 Antigravity 原生 **9:16（1080×1920）** 高定电商短视频生产 Plugin（支持 **Windows** 与 **macOS / Linux** 跨设备开箱复用）。
+一套**完全通用、不预设垂直品类**的 Antigravity 原生 **9:16（1080×1920）/ 3:4（1080×1440）** 高定电商短视频生产 Plugin（支持 **Windows** 与 **macOS / Linux** 跨设备开箱复用）。
 
-核心理念：**「真实生活场景、产品光束出场与 3D/微距镜头交给 Google Flow（先图后动），零乱码中文排版、局部视觉标注、智能分流字幕、速度匹配转场与商业响度母带交给 HyperFrames + 本地音视频引擎」**。
+核心理念：**「真实生活场景、产品出场与微距/3D 动效镜头交给 Google Flow（先图后动 · 多参考图精准锁包装），零乱码中文排版、局部视觉标注、智能分流字幕、速度匹配转场与商业响度母带交给 HyperFrames + 本地音视频引擎」**。
 
 ---
 
-## 核心特性
+## 核心特性（v2.2）
 
-- **完全通用电商模板**：不绑定任何单一行业风格或色板，每条新片固定先走 **2–3 轮深度对齐（Gate 0）**，按真实产品素材现场定制视觉美学与节奏。
-- **双门控省钱防翻车**：
-  - **Gate 0**：深度对齐后审定「极简纯台词表 + 逐拍混合分镜 + Google Flow 积分上限」；
-  - **Gate 1**：先用 **`Nano Banana 2.1`（0 积分）** 生成首帧定妆图、原料/卖点微距图与同底色尾屏棚拍图，拼联系表视觉把关通过后，再全自动生成视频并合成交付。
-- **高性价比视频策略与严格防错红线**：
-  - 默认锁定 **`Omni 1.1 Flash`（720p · 4s / 6s / 8s 按需选时长）**，下线或不可用时立即暂停汇报并等用户确认后再切模型；
-  - 内置**防吃盖参考图挂载规则**、**FFmpeg 光流慢镜防侧面乱码截段术**、**`drawgrid` 网格实测像素坐标**、**Smart Split 智能字幕分流**及 **12 宫格成片终版自检**。
+- **完全通用电商模板 & 多画幅支持**：不绑定任何单一行业风格或色板，支持 **`9:16` 与 `3:4`**（`3:4` 成片在 `9:16` 首帧中预留居中安全区，后期无损裁切不拉伸）。
+- **四节点严格门控（节点 A → B → C → D）**：
+  - **节点 A（开拍总表 · 纯文本对齐）**：读尽素材锁定事实，纯文本深度对齐（避免弹窗打断），确认「极简纯台词表 + 纯中文生图与秒级分段生视频提示词 + 参考图挂载顺序 + 最短够用秒数 + 积分预算」；
+  - **节点 B（0 积分首帧验收）**：用 **`Nano Banana 2.1` + `Thinking: High`（0 credits）** 生成纯中文高定首帧并下载 `1K Original size` 拼联系表把关；
+  - **节点 C（整批自动顺跑 · 路线 B）**：采用 **`Video → Ingredients`（多参考图生视频）** + **`Omni 1.2 Flash`（720p · 4s/6s · x1）**，默认参考图 1 = 审定首帧、参考图 2~N = 高清多角度/手持产品原图，默认下载 **`1080p Upscaled`（0 credits）**；下线或不可用即暂停汇报报价，严禁静默降级；
+  - **节点 D（原片抽帧验收）**：务实核验核心字 100% 清晰零错字（`6~8px` 极小说明字允许自然柔和无刺眼伪字）；**严禁静态图扫光兜底**，不达标定向重抽（单镜最多自动重抽 2 次，满 2 次暂停对比拍板），全部原片经确认后再进调色、混音与 HyperFrames 合成。
 - **内置 JSON 驱动商业音频母带器**：支持 `edge-tts` 配音 + 静音裁切 + `faster-whisper` 毫秒级字时间戳，以及 **3 种内置情绪 BGM 预设**（`luxury_tech` / `warm_lifestyle` / `energetic_promo`）+ **外挂自定义音乐** + **6 类卡点 SFX** + RMS 人声自动闪避 + `-14 LUFS` 响度母带。
 
 ---
@@ -23,13 +22,14 @@
 
 ```mermaid
 flowchart TD
-    A["素材读尽与事实锁定"] --> B["Gate 0：固定 2-3 轮深度对齐<br/>审定纯台词 + 混合分镜 + 积分上限"]
+    A["素材读尽与事实锁定"] --> B["节点 A：纯文本深度对齐<br/>审定纯台词 + 纯中文提示词总表 + 挂图顺序 + 预算"]
     B --> C["edge-tts 配音 + faster-whisper<br/>生成毫秒级字时间戳"]
-    C --> D["Gate 1：Nano Banana 2.1 (0积分)<br/>生成首帧 / 微距卖点图 / 同底尾屏"]
+    C --> D["节点 B：Nano Banana 2.1 Thinking:High (0积分)<br/>生成 9:16 首帧（3:4 留居中安全区）并拼表验收"]
     D -->|不满意 0积分重抽| D
-    D -->|用户确认通过| E["Omni 1.1 Flash 720p (4/6/8s)<br/>批量生视频 + 0积分下载"]
-    E --> F["FFmpeg 抽帧质检 / 去黑边<br/>统一调色 / 光流防乱码截段 / drawgrid测距"]
-    F --> G["JSON 驱动混音母带<br/>自动闪避 BGM + 6类SFX + -14 LUFS"]
+    D -->|用户确认通过| E["节点 C：整批自动顺跑 Video→Ingredients<br/>Omni 1.2 Flash 720p (4s/6s) · 参考图1=首帧, 2~N=原图"]
+    E --> F["节点 D：FFmpeg 抽帧放大务实质检<br/>不达标定向重抽(最多2次, 禁静态图兜底) → 原片验收"]
+    F -->|满2次仍不达标| F
+    F -->|原片确认通过| G["去黑边统一调色裁切 + drawgrid 测距<br/>+ JSON 驱动自动闪避 BGM / 6类SFX / -14 LUFS 母带"]
     G --> H["HyperFrames 工程编排<br/>智能分流字幕 + 速度匹配转场"]
     H --> I["串行前检 check + 全拍 snapshot<br/>有瑕必改后再渲染"]
     I --> J["高码率渲染 MP4 + 抽12宫格终检图<br/>交付 5 件套与积分明细"]
@@ -45,7 +45,7 @@ flowchart TD
 | **Antigravity** | 最新桌面版 / CLI | 宿主运行环境 |
 | **Google Flow 插件** | [`WeZZard/antigravity-flow`](https://github.com/WeZZard/antigravity-flow) | 负责内置浏览器操作 `https://flow.google.com/`（首次使用需在内置浏览器登录一次） |
 | **Node.js** | `>= 22.19` | 驱动 `npx -y hyperframes` 渲染引擎 |
-| **FFmpeg** | `>= 7.x`（推荐 `9.x`） | 加入系统 `PATH`，用于调色、光流慢镜、抽帧与 `-14 LUFS` 母带 |
+| **FFmpeg** | `>= 7.x`（推荐 `9.x`） | 加入系统 `PATH`，用于调色、裁切、抽帧与 `-14 LUFS` 母带 |
 | **Python** | `3.10 – 3.12` | 运行配音、词级对齐与音频母带脚本 |
 | **中文字体** | 思源黑体 `NotoSansSC-VF.ttf`（或系统黑体） | 推荐安装开源无版权 [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) |
 
@@ -79,11 +79,11 @@ bash ./scripts/setup.sh --install-plugin
 
 在新开 Antigravity 对话中直接点名 Skill 名称触发，避免与其他视频技能路由冲突：
 
-1. **全新产品开单（完整 Gate 0 → Gate 1 → 自动出片）**
-   > 用 `antigravity-flow-hyperframes-ecom` 给这个产品做一条 9:16 电商短视频，素材目录在 `<你的产品文件夹路径>`。请先按 Gate 0 流程和我深度对齐 2–3 轮需求，再输出台词、分镜与积分预算。
+1. **全新产品开单（完整 节点 A → B → C → D → 成片交付）**
+   > 用 `antigravity-flow-hyperframes-ecom` 给这个产品做一条 9:16（或 3:4）电商短视频，素材目录在 `<你的产品文件夹路径>`。请先按节点 A 纯文本和我深度对齐需求，确认纯中文开拍总表与积分预算后再进 Flow。
 
 2. **已有产品换一种风格重做**
-   > 用 `antigravity-flow-hyperframes-ecom` 基于 `<素材目录路径>` 重新规划一版【温暖生活种草风 / 快剪高转化带货风】的 9:16 短视频，不要沿用旧版排版，先按 Gate 0 和我重新对齐风格、台词和分镜。
+   > 用 `antigravity-flow-hyperframes-ecom` 基于 `<素材目录路径>` 重新规划一版【温暖生活种草风 / 快剪高转化带货风】短视频，不要沿用旧版排版，先按节点 A 纯文本重新对齐风格、台词、纯中文提示词与分镜。
 
 3. **基于现有 HyperFrames 工程局部精修（不重新花 Flow 积分）**
    > 打开 `<你的工程目录>/hf_project`，按 `antigravity-flow-hyperframes-ecom` 规范帮我修改第 X 拍的排版/字号/配乐（BGM 可指定本地 `.mp3/.wav` 路径），快照核验无误后重新渲染成片与 12 宫格终检图。
@@ -130,10 +130,10 @@ python skills/antigravity-flow-hyperframes-ecom/scripts/build_audio_mix.py \
 
 ```text
 antigravity-flow-hyperframes-ecom/
-├── plugin.json                                     # Antigravity 标准 Plugin 清单
+├── plugin.json                                     # Antigravity 标准 Plugin 清单 (v2.2.0)
 ├── assets/logo.svg                                 # 256×256 插件图标
 ├── skills/antigravity-flow-hyperframes-ecom/
-│   ├── SKILL.md                                    # 跨平台核心工作流与防错规范
+│   ├── SKILL.md                                    # 跨平台核心工作流与防错规范 (v2.2)
 │   └── scripts/
 │       ├── build_vo_timeline.py                    # 配音 + 静音裁切 + 毫秒时间轴
 │       └── build_audio_mix.py                      # 商业自动闪避混音与 -14 LUFS 母带
